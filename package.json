@@ -1,0 +1,55 @@
+{
+  "name": "control-asistencia-desktop",
+  "version": "1.0.0",
+  "description": "",
+  "main": "build/electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"npm:dev:react\" \"npm:dev:electron\"",
+    "dev:react": "vite",
+    "dev:electron": "npm run build:electron && wait-on tcp:5173 && electron .",
+    "build": "npm run build:react && npm run build:electron && electron-builder",
+    "build:react": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^24.3.3",
+    "@types/nodemailer": "^7.0.1",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.2",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.0.0",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.4",
+    "wait-on": "^8.0.4",
+    "xlsx": "^0.18.5"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "electron": "^37.4.0",
+    "nodemailer": "^7.0.6",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "build": {
+    "appId": "com.municipio.moron.controlasistencia",
+    "files": [
+      "build/**/*",
+      "node_modules/**/*"
+    ],
+    "directories": {
+      "buildResources": "assets"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    }
+  }
+}

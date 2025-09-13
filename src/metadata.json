@@ -1,0 +1,5 @@
+{
+  "name": "Control de Asistencia Municipio de Morón",
+  "description": "Una aplicación de escritorio para gestionar el control de asistencia de los empleados del municipio de Morón. Permite a los directores de área pasar lista, gestionar empleados y exportar reportes diarios.",
+  "requestFramePermissions": []
+}
